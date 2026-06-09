@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic XPath Practice Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+h2{
+    margin-bottom:15px;
+    color:#444;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.login-btn{
+    background:#007bff;
+    color:white;
+}
+
+.dynamic-btn{
+    background:#28a745;
+    color:white;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+th, td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+.product-list a{
+    display:block;
+    margin:8px 0;
+    color:#007bff;
+    text-decoration:none;
+}
+
+.product-list a:hover{
+    text-decoration:underline;
+}
+
+.status{
+    margin-top:15px;
+    font-weight:bold;
+    color:#444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Dynamic XPath Practice Application</h1>
+
+    <!-- Login Section -->
+    <div class="card">
+
+        <h2>Login Form</h2>
+
+        <input type="text"
+               id="user_12345"
+               placeholder="Enter Username">
+
+        <input type="password"
+               id="pwd_98765"
+               placeholder="Enter Password">
+
+        <button class="login-btn"
+                id="login_btn_001">
+                Login
+        </button>
+
+    </div>
+
+    <!-- Dynamic Button Section -->
+    <div class="card">
+
+        <h2>Application Control</h2>
+
+        <button class="dynamic-btn" id=""></button>
+
+        <div id="status" class="status">
+            Current Status : Stopped
+        </div>
+
+    </div>
+
+    <!-- Product Links -->
+    <div class="card">
+
+        <h2>Products</h2>
+
+        <div class="product-list">
+            <a href="/computer-desktop">Desktop Computer</a>
+            <a href="/computer-laptop">Laptop Computer</a>
+            <a href="/computer-monitor">Monitor Computer</a>
+            <a href="/mobile-phone">Mobile Phone</a>
+        </div>
+
+    </div>
+
+    <!-- Employee Table -->
+    <div class="card">
+
+        <h2>Employee Details</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>EMP101</td>
+                    <td>John</td>
+                    <td>Testing</td>
+                    <td>Active</td>
+                </tr>
+
+                <tr>
+                    <td>EMP102</td>
+                    <td>David</td>
+                    <td>Development</td>
+                    <td>Inactive</td>
+                </tr>
+
+                <tr>
+                    <td>EMP103</td>
+                    <td>Smith</td>
+                    <td>Sales</td>
+                    <td>Active</td>
+                </tr>
+
+                <tr>
+                    <td>EMP104</td>
+                    <td>Robert</td>
+                    <td>Support</td>
+                    <td>Active</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+const toggleButton = document.querySelector(".dynamic-btn");
+
+toggleButton.id =
+"btn_" + Math.floor(Math.random()*100000);
+
+toggleButton.innerText = "Start";
+
+toggleButton.addEventListener("click", function(){
+
+    if(toggleButton.innerText === "Start"){
+
+        toggleButton.innerText = "Stop";
+
+        document.getElementById("status")
+        .innerText = "Current Status : Running";
+
+        toggleButton.style.backgroundColor = "red";
+
+    }else{
+
+        toggleButton.innerText = "Start";
+
+        document.getElementById("status")
+        .innerText = "Current Status : Stopped";
+
+        toggleButton.style.backgroundColor = "#28a745";
+    }
+
+});
+
+</script>
+
+</body>
+</html>

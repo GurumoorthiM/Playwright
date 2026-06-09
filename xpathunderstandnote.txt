@@ -1,0 +1,11 @@
+| Axis                | Meaning                                    | Example                                                    | Result                            |
+| ------------------- | ------------------------------------------ | ---------------------------------------------------------- | --------------------------------- |
+| `self`              | Current node itself                        | `//td[text()='Germany']/self::td`                          | Germany                           |
+| `parent`            | Immediate parent of current node           | `//td[text()='Germany']/parent::tr`                        | Entire row containing Germany     |
+| `child`             | Direct children of a node                  | `//tr[2]/child::td`                                        | All td cells in row 2             |
+| `ancestor`          | Parent, grandparent, etc.                  | `//td[text()='Germany']/ancestor::table`                   | Customers table                   |
+| `descendant`        | All children, grandchildren, etc.          | `//table/descendant::td`                                   | All td cells in table             |
+| `following`         | Everything after current node in document  | `//td[text()='Alfreds Futterkiste']/following::td[2]`      | Germany                           |
+| `following-sibling` | Same-level elements after current node     | `//td[text()='Alfreds Futterkiste']/following-sibling::td` | Maria Anders, Germany             |
+| `preceding`         | Everything before current node in document | `//td[text()='Germany']/preceding::tr`                     | Previous rows                     |
+| `preceding-sibling` | Same-level elements before current node    | `//td[text()='Germany']/preceding-sibling::td`             | Alfreds Futterkiste, Maria Anders |
