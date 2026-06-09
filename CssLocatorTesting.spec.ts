@@ -40,7 +40,7 @@ test("Verify Css Locator in playwright", async ({page})=>{
     await shoppingcardLink.hover();
     await page.waitForTimeout(5000);    
 
-    //4.
+    //4. tag.class[attribute="attributeValue"]
 
 
 
